@@ -26,8 +26,7 @@ La solución propuesta para la resolución del ejercicio es la siguiente, dividi
     Ademas no se toman muestras constantemente, ya que si se toman muestras cada cierto tiempo se puede decir que las medidas son independientes y así poder multiplicarlo, si tomáramos medidas constantes no serian tan independientes y seria necesario restar la intersección entre las dos probabilidades.
 
 * 2. Movimiento del robot: Para el movimiento del robot se ha decidido programar un movimiento sencillo basado en el movimiento de un cortacesped, que consiste en una maquina de estados con el siguiente movimiento:
-
-<img width="603" height="846" alt="imagen" src="https://github.com/user-attachments/assets/5e522b32-a9e3-4192-8b50-dd19a4cc3d6b" />
+<img width="943" height="798" alt="imagen" src="https://github.com/user-attachments/assets/adb74830-548e-4c1d-898f-320093f3be81" />
 
   El movimiento consiste en:
   Avanza en linea recta hasta un obstáculo, cuando llega a un obstáculo gira 90º, y avanza un poco, después vuelve a girar 90º y sigue avanzando, después cambia el sentido de giro y y vuelve a repetir este algoritmo.
