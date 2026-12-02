@@ -1,1 +1,51 @@
-# Practica 5 Robot que se construye un mapa (de rejilla y probabilístico) en un almacen industrial
+# Practica 5 Robot que se construye un mapa (de rejilla y probabilístico) en un almacén industrial
+
+## Objetivo
+El objetivo de esta practica es crear un mapa de rejilla, es decir una matriz donde cada posición corresponde con una posición en el mapa y su valor sera la probabilidad de que se encuentre un obstáculo o no en esa celda, el resultado siempre sera mayor a 0 (certeza absoluta de que no hay nada) y menor a 1 (certeza absoluta de que hay algo), en este caso se esta hablando de probabilidades clásicas, pero para este proyecto se van a utilizar log-odds, que permiten transformar las probabilidades en logaritmos, por tanto a la hora de multiplicar probabilidades se convierten en sumas (propiedad de los logaritmos log(a*b) = log(a) + log(b)). 
+Ademas también se ha necesitado desplazar el robot a lo largo del mapa, para ello se ha desarrollado una solución con un movimiento de tipo cortacesped.
+Por ultimo es necesario saber o aproximar cuando se ha terminado de pintar el mapa, para ello también se ha proporcionado una solución.
+
+## Problema planteado
+El problema planteado en esta practica ha sido crear el algoritmo necesario para poder generar el mapa, ademas del movimiento, que se han necesitado varios ajustes hasta que se ha conseguido un movimiento que completa aproximadamente un 95% del mapa, con un movimiento tan sencillo como el del cortacesped no es posible garantizar que se pinte todo el mapa pero si un gran porcentaje.
+
+## Solución propuesta
+La solución propuesta para la resolución del ejercicio es la siguiente, dividida en tres partes diferenciadas: 
+
+* 1. Creación del mapa: Para la creación del mapa se ha decidido utilizar, el lidar, lo que se hace es obtener las medidas de todas las lecturas del láser, y comprobar cuales son menores de un rango, las que superan ese rango no se tienen en cuenta. Después de obtener las lecturas del lidar lo que se hace es obtener para cada rayo la posición de las celdas por donde ha pasado utilizando la siguiente formula:
+    ```cpp
+    x = x_start + t * (x_dest - x_start)
+    y = y_start + t * (y_dest - y_start)
+    ```
+    Donde: x e y son las posiciones de cada elemento en cada instante t.
+    	 x_start e y_start, son las posiciones del robot obtenidas con odometria.
+    	 x_dest e y_dest, son las posiciones de los valores que alcanza el lidar (menor a la distancia 	máxima) en el mapa.
+
+    Teniendo ahora acceso a todas las celdas que están atravesadas por un láser, se realiza el siguiente criterio. Si la distancia obtenida es menor a la distancia máxima del láser, se multiplica cada celda por el log-odd de 0.3, es decir log(0.3/0.7), hasta llegar a la distancia máxima obtenida que sera multiplicada por el log-odd de 0.7, es decir log(0.7/0.3).
+    Para comenzar se inicializa todo el mapa a 0.5 que corresponde con la incertidumbre y su log-odd es log(1) = 0.
+
+    Ademas no se toman muestras constantemente, ya que si se toman muestras cada cierto tiempo se puede decir que las medidas son independientes y así poder multiplicarlo, si tomáramos medidas constantes no serian tan independientes y seria necesario restar la intersección entre las dos probabilidades.
+
+* 2. Movimiento del robot: Para el movimiento del robot se ha decidido programar un movimiento sencillo basado en el movimiento de un cortacesped, que consiste en una maquina de estados con el siguiente movimiento:
+
+<img width="603" height="846" alt="imagen" src="https://github.com/user-attachments/assets/5e522b32-a9e3-4192-8b50-dd19a4cc3d6b" />
+
+  El movimiento consiste en:
+  Avanza en linea recta hasta un obstáculo, cuando llega a un obstáculo gira 90º, y avanza un poco, después vuelve a girar 90º y sigue avanzando, después cambia el sentido de giro y y vuelve a repetir este algoritmo.
+
+* 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio de detección que consiste en detectar zonas que no tienen incertidumbre y añadir un 1 a un contador, si se detectan varias zonas pintadas se bloquea el programa imprimiendo un mensaje de de mapa finalizado.
+
+## Demostración
+[[Demo Practica 5]()]()
+
+## Problemas de la practica y soluciones
+En la practica se han encontrado varios problemas:
+1. Un problema fue intentar recorrer las celdas con el valor final del laser, para ello se implementa al principio un algoritmo de DFS, pero no garantizaba ir en linea recta, por tanto luego se opto por las ecuaciones escritas.
+
+2. Otro problema con el sistema para obtener las medidas del laser, era que los valores infinitos rompían el algoritmo, para ello se estableció un limite que hace que las medidas mas alejadas de esa distancia no se tengan en cuenta y se considere espacio libre hasta la distancia máxima.
+
+2. Un problema con el movimiento del robot, es que había esquinas para las cuales el robot no era capaz de seguir, para ello lo que se hace es cambiar el sentido de giro si en el estado MOVE se ha detectado un obstáculo, evitando los posibles bloqueos en las esquinas.
+
+3. Por ultimo, otro problema es que el robot paraba de explorar con alrededor de un 50% del mapa completado, para ello se ha aumentado el numero de regiones sin incertidumbre, y ahora completa alrededor de un 90%-95%, lo cual es mas aceptable.
+
+## Conclusiones
+En conclusión, en esta practica se ha implementado un robot que navega por un almacén con un algoritmo de movimiento de un cortacesped, y cada cierto tiempo toma una muestra del mapa para así poder tener la independencia entre sucesos necesaria, cuando el algoritmo detecta varias regiones sin incertidumbre termina, aunque no garantiza pintar todo el mapa si que suele completar un porcentaje alto en un tiempo de unos 5 a 10 minutos. 
