@@ -48,10 +48,10 @@ En la practica se han encontrado varios problemas:
 3. Por ultimo, otro problema es que el robot paraba de explorar con alrededor de un 50% del mapa completado, para ello se ha aumentado el numero de regiones sin incertidumbre, y ahora completa alrededor de un 90%-95%, lo cual es mas aceptable.
 
 ## Conclusiones
-En conclusión, en esta practica se ha implementado un robot que navega por un almacén con un algoritmo de movimiento de un cortacesped, y cada cierto tiempo toma una muestra del mapa para así poder tener la independencia entre sucesos necesaria, cuando el algoritmo detecta varias regiones sin incertidumbre termina, aunque no garantiza pintar todo el mapa si que suele completar un porcentaje alto en un tiempo de unos 10 a 15 minutos. Ademas se ha hecho la prueba sin ruido en la odometria obteniendo el siguiente mapa:
+En conclusión, en esta practica se ha implementado un robot que navega por un almacén con un algoritmo de movimiento de un cortacesped, y cada cierto tiempo toma una muestra del mapa para así poder tener la independencia entre sucesos necesaria, cuando el algoritmo detecta varias regiones sin incertidumbre termina, aunque no garantiza pintar todo el mapa si que suele completar un porcentaje alto en un tiempo de unos 10 a 15 minutos. Ademas se ha hecho la prueba sin ruido en la odometria obteniendo el siguiente mapa:  
 <img width="343" height="334" alt="imagen" src="https://github.com/user-attachments/assets/8f68b2f2-78c4-4e3b-8fd3-070742b47943" />
 
-Y con odometria con ruido obteniendo el siguiente mapa:
+Y con odometria con ruido obteniendo el siguiente mapa:  
 <img width="343" height="334" alt="imagen" src="https://github.com/user-attachments/assets/c17c4f2a-356b-4734-a745-682037d9a978" />
 
 Y como se puede observar el hecho de añadir ruido hace que el mapa ya no coincida con el entorno y que el sistema para saber si se ha terminado de obtener el mapa falle peusto que siemrpe se estan sumando valores al mapa ya que el ruido en la odometria hace que rellene valores en zonas que no corresponden al mapa.
