@@ -34,7 +34,7 @@ La solución propuesta para la resolución del ejercicio es la siguiente, dividi
 * 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio que consiste en contar las casillas que han tomado valores diferentes de la incertidumbre y si sobrepasa un umbral cuenta una muestra, pasadas ciertas muestras se puede considerar que se ha terminado la exploracion, con odometria perfecta funciona muy bien pero con odometria con ruido no termina o tarda mucho debido a que rellena probabilidades en zonas que no pertencen al entorno por lo que es mas complicado terminar cuando hay ruido.
 
 ## Demostración
-[Demo Practica 5](https://youtu.be/ByLP_imNzi0)
+[Demo Practica 5](https://youtu.be/ByLP_imNzi0)  
 [Demo Practica 5 con ruido](https://youtu.be/XBXrdtQaqoU)
 
 ## Problemas de la practica y soluciones
