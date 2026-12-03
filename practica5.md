@@ -12,31 +12,31 @@ El problema planteado en esta practica ha sido crear el algoritmo necesario para
 La solución propuesta para la resolución del ejercicio es la siguiente, dividida en tres partes diferenciadas: 
 
 * 1. Creación del mapa: Para la creación del mapa se ha decidido utilizar, el lidar, lo que se hace es obtener las medidas de todas las lecturas del láser, y comprobar cuales son menores de un rango, las que superan ese rango no se tienen en cuenta. Después de obtener las lecturas del lidar lo que se hace es obtener para cada rayo la posición de las celdas por donde ha pasado utilizando la siguiente formula:
-    ```cpp
-    x = x_start + t * (x_dest - x_start)
-    y = y_start + t * (y_dest - y_start)
-    ```
-    Donde: x e y son las posiciones de cada elemento en cada instante t.
-    	 x_start e y_start, son las posiciones del robot obtenidas con odometria.
-    	 x_dest e y_dest, son las posiciones de los valores que alcanza el lidar (menor a la distancia 	máxima) en el mapa.
 
-    Teniendo ahora acceso a todas las celdas que están atravesadas por un láser, se realiza el siguiente criterio. Si la distancia obtenida es menor a la distancia máxima del láser, se multiplica cada celda por el log-odd de 0.3, es decir log(0.3/0.7), hasta llegar a la distancia máxima obtenida que sera multiplicada por el log-odd de 0.7, es decir log(0.7/0.3).
-    Para comenzar se inicializa todo el mapa a 0.5 que corresponde con la incertidumbre y su log-odd es log(1) = 0.
+        ```cpp
+        x = x_start + t * (x_dest - x_start)
+        y = y_start + t * (y_dest - y_start)
+        ```
+        Donde: x e y son las posiciones de cada elemento en cada instante t.
+             x_start e y_start, son las posiciones del robot obtenidas con odometria.
+             x_dest e y_dest, son las posiciones de los valores que alcanza el lidar (menor a la distancia 	máxima) en el mapa.
 
-    Ademas no se toman muestras constantemente, ya que si se toman muestras cada cierto tiempo se puede decir que las medidas son independientes y así poder multiplicarlo, si tomáramos medidas constantes no serian tan independientes y seria necesario restar la intersección entre las dos probabilidades.
+        Teniendo ahora acceso a todas las celdas que están atravesadas por un láser, se realiza el siguiente criterio. Si la distancia obtenida es menor a la distancia máxima del láser, se multiplica cada           celda por el log-odd de 0.3, es decir log(0.3/0.7), hasta llegar a la distancia máxima obtenida que sera multiplicada por el log-odd de 0.7, es decir log(0.7/0.3).
+        Para comenzar se inicializa todo el mapa a 0.5 que corresponde con la incertidumbre y su log-odd es log(1) = 0.
 
-* 2. Movimiento del robot: Para el movimiento del robot se ha decidido programar un movimiento sencillo basado en el movimiento de un cortacesped, que consiste en una maquina de estados con el siguiente movimiento:
+        Ademas no se toman muestras constantemente, ya que si se toman muestras cada cierto tiempo se puede decir que las medidas son independientes y así poder multiplicarlo, si tomáramos medidas                   constantes no serian tan independientes y seria necesario restar la intersección entre las dos probabilidades.
+
+* 2. Movimiento del robot: Para el movimiento del robot se ha decidido programar un movimiento sencillo basado en el movimiento de un cortacesped, que consiste en una maquina de estados con el siguiente movimiento:  
+Avanza en linea recta hasta un obstáculo, cuando llega a un obstáculo gira 90º, y avanza un poco, después vuelve a girar 90º y sigue avanzando, después cambia el sentido de giro y y vuelve a repetir         este algoritmo. 
+
 <img width="943" height="798" alt="imagen" src="https://github.com/user-attachments/assets/adb74830-548e-4c1d-898f-320093f3be81" />
-
-  El movimiento consiste en:
-  Avanza en linea recta hasta un obstáculo, cuando llega a un obstáculo gira 90º, y avanza un poco, después vuelve a girar 90º y sigue avanzando, después cambia el sentido de giro y y vuelve a repetir este algoritmo.
 
 * 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio que consiste en contar las casillas que han tomado valores diferentes de la incertidumbre y si sobrepasa un umbral cuenta una muestra, pasadas ciertas muestras se puede considerar que se ha terminado la exploración, aunque esto es una aproximacion ya que si lleva mucho tiempo sin detectar nuevas celdas porque se ha quedado mas tiempo en una zona ya explorada, en las pruebas realizadas termina completando un buen porcentaje del mapa.
 
 ## Demostración
-[Demo Practica 5 sin ruido](https://youtu.be/ByLP_imNzi0)  
-[Demo Practica 5 con ruido medio](https://youtu.be/XBXrdtQaqoU)
-[Demo Practica 5 con ruido alto](https://youtu.be/XBXrdtQaqoU)
+[Demo Practica 5 sin ruido](https://youtu.be/ICRuKPm1khE)  
+[Demo Practica 5 con ruido medio](https://youtu.be/2YQxbp_jzGc)  
+[Demo Practica 5 con ruido alto](https://youtu.be/oHimgS99RYU)
 
 ## Problemas de la practica y soluciones
 En la practica se han encontrado varios problemas:
