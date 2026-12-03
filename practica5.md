@@ -31,7 +31,7 @@ La solución propuesta para la resolución del ejercicio es la siguiente, dividi
   El movimiento consiste en:
   Avanza en linea recta hasta un obstáculo, cuando llega a un obstáculo gira 90º, y avanza un poco, después vuelve a girar 90º y sigue avanzando, después cambia el sentido de giro y y vuelve a repetir este algoritmo.
 
-* 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio que consiste en contar las casillas que han tomado valores diferentes de la incertidumbre y si sobrepasa un umbral cuenta una muestra, pasadas ciertas muestras se puede considerar que se ha terminado la exploracion, con odometria perfecta funciona muy bien pero con odometria con ruido no termina o tarda mucho debido a que rellena probabilidades en zonas que no pertencen al entorno por lo que es mas complicado terminar cuando hay ruido.
+* 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio que consiste en contar las casillas que han tomado valores diferentes de la incertidumbre y si sobrepasa un umbral cuenta una muestra, pasadas ciertas muestras se puede considerar que se ha terminado la exploración, con odometria perfecta funciona muy bien pero con odometria con ruido no termina o tarda mucho debido a que rellena probabilidades en zonas que no pertenecen al entorno por lo que es mas complicado terminar cuando hay ruido.
 
 ## Demostración
 [Demo Practica 5](https://youtu.be/ByLP_imNzi0)  
@@ -54,4 +54,7 @@ En conclusión, en esta practica se ha implementado un robot que navega por un a
 Y con odometria con ruido obteniendo el siguiente mapa:  
 <img width="353" height="333" alt="imagen" src="https://github.com/user-attachments/assets/28fa9ab7-58f5-48a1-a4b7-5261c1183a6b" />
 
-Y como se puede observar el hecho de añadir ruido hace que el mapa ya no coincida con el entorno y que el sistema para saber si se ha terminado de obtener el mapa falle peusto que siemrpe se estan sumando valores al mapa ya que el ruido en la odometria hace que rellene valores en zonas que no corresponden al mapa.
+Por ultimo este seria el mapa con odometria con mucho ruido:
+<img width="586" height="372" alt="imagen" src="https://github.com/user-attachments/assets/6d02a6b4-d0f6-4a8b-ba1a-71fd5a31a43e" />
+
+Y como se puede observar el hecho de añadir ruido hace que el mapa ya no coincida con el entorno y que el sistema para saber si se ha terminado de obtener el mapa falle puesto que siempre se están sumando valores al mapa ya que el ruido en la odometria hace que rellene valores en zonas que no corresponden al mapa.
