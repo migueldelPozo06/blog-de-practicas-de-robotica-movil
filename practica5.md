@@ -31,11 +31,12 @@ La solución propuesta para la resolución del ejercicio es la siguiente, dividi
   El movimiento consiste en:
   Avanza en linea recta hasta un obstáculo, cuando llega a un obstáculo gira 90º, y avanza un poco, después vuelve a girar 90º y sigue avanzando, después cambia el sentido de giro y y vuelve a repetir este algoritmo.
 
-* 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio que consiste en contar las casillas que han tomado valores diferentes de la incertidumbre y si sobrepasa un umbral cuenta una muestra, pasadas ciertas muestras se puede considerar que se ha terminado la exploración, con odometria perfecta funciona muy bien pero con odometria con ruido no termina o tarda mucho debido a que rellena probabilidades en zonas que no pertenecen al entorno por lo que es mas complicado terminar cuando hay ruido.
+* 3. Criterio de finalización: Para saber si se ha terminado de pintar el mapa, se ha utilizado un criterio que consiste en contar las casillas que han tomado valores diferentes de la incertidumbre y si sobrepasa un umbral cuenta una muestra, pasadas ciertas muestras se puede considerar que se ha terminado la exploración, aunque esto es una aproximacion ya que si lleva mucho tiempo sin detectar nuevas celdas porque se ha quedado mas tiempo en una zona ya explorada, en las pruebas realizadas termina completando un buen porcentaje del mapa.
 
 ## Demostración
-[Demo Practica 5](https://youtu.be/ByLP_imNzi0)  
-[Demo Practica 5 con ruido](https://youtu.be/XBXrdtQaqoU)
+[Demo Practica 5 sin ruido](https://youtu.be/ByLP_imNzi0)  
+[Demo Practica 5 con ruido medio](https://youtu.be/XBXrdtQaqoU)
+[Demo Practica 5 con ruido alto](https://youtu.be/XBXrdtQaqoU)
 
 ## Problemas de la practica y soluciones
 En la practica se han encontrado varios problemas:
@@ -49,12 +50,12 @@ En la practica se han encontrado varios problemas:
 
 ## Conclusiones
 En conclusión, en esta practica se ha implementado un robot que navega por un almacén con un algoritmo de movimiento de un cortacesped, y cada cierto tiempo toma una muestra del mapa para así poder tener la independencia entre sucesos necesaria, cuando el algoritmo detecta varias regiones sin incertidumbre termina, aunque no garantiza pintar todo el mapa si que suele completar un porcentaje alto en un tiempo de unos 10 a 15 minutos. Ademas se ha hecho la prueba sin ruido en la odometria obteniendo el siguiente mapa:  
-<img width="353" height="333" alt="imagen" src="https://github.com/user-attachments/assets/cef3ed00-925a-4283-b8f3-e3700bfd8d2b" />
+<img width="586" height="372" alt="imagen" src="https://github.com/user-attachments/assets/b3f07314-185d-4efc-bd57-fd7008a8bb85" />
 
 Y con odometria con ruido obteniendo el siguiente mapa:  
-<img width="353" height="333" alt="imagen" src="https://github.com/user-attachments/assets/28fa9ab7-58f5-48a1-a4b7-5261c1183a6b" />
+<img width="586" height="372" alt="imagen" src="https://github.com/user-attachments/assets/7730e35e-6b44-4ec0-9986-ddca402c6438" />
 
 Por ultimo este seria el mapa con odometria con mucho ruido:
 <img width="586" height="372" alt="imagen" src="https://github.com/user-attachments/assets/6d02a6b4-d0f6-4a8b-ba1a-71fd5a31a43e" />
 
-Y como se puede observar el hecho de añadir ruido hace que el mapa ya no coincida con el entorno y que el sistema para saber si se ha terminado de obtener el mapa falle puesto que siempre se están sumando valores al mapa ya que el ruido en la odometria hace que rellene valores en zonas que no corresponden al mapa.
+Y como se puede observar el hecho de añadir ruido hace que el mapa ya no coincida con el entorno, ya que se puede observar que la posicion real del robot y la que da la odometria son muy diferentes provocando que se pinten zonas del mapa que realmente no estan en el entorno.
