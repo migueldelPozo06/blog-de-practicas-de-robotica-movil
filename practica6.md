@@ -9,6 +9,8 @@ El problema planteado en esta practica es programar el algoritmo de MonteCarlo a
 ## Solución propuesta
 Como solución se ha propuesto seguir los siguientes pasos:
 * 1º Generar partículas: Como primer paso se generan las partículas iniciales, en posiciones del mapa aleatorias cercanas a la posición aproximada proporcionada por la odometria.
+<img width="854" height="302" alt="imagen" src="https://github.com/user-attachments/assets/22e386dd-ca72-4331-b4ca-77960fd4e722" />
+
 * 2º Actualizar la posición de las partículas: Utilizando la odometria, es posible mover las partículas la misma distancia y angulo con la que el robot se ha desplazado añadiendo un pequeño ruido al movimiento para poder corregir las pequeñas variaciones que añade la odometria, aunque el movimiento oscile al separarse la estimación de la posición real. 
 * 3º Calcular el peso de cada partícula: Calculando el valor estimado que tendría el laser desde cada partícula, es posible saber si una partícula es muy próxima a la posición del robot o no, por tanto a las partículas que se estimen que están mas cerca de la posición del robot se les da un peso mayor y a las partículas que tengan una estimación peor se les da menos peso.
 * 4º Adaptar el numero de partículas: Cuando la dispersión de las partículas es muy alta se aumenta el numero, ya que eso quiere decir que las partículas están muy separadas, aumentando el numero de partículas la dispersión disminuye, si la dispersión es baja quiere decir que las partículas están a muy poca distancia, eso quiere decir que están muy concentradas en un punto y se puede disminuir el numero ya que no se necesitan tantas partículas cuando están muy concentradas.
