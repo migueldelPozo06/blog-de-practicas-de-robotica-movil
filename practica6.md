@@ -16,9 +16,11 @@ Como solución se ha propuesto seguir los siguientes pasos:
 * 4º Adaptar el numero de partículas: Cuando la dispersión de las partículas es muy alta se aumenta el numero, ya que eso quiere decir que las partículas están muy separadas, aumentando el numero de partículas la dispersión disminuye, si la dispersión es baja quiere decir que las partículas están a muy poca distancia, eso quiere decir que están muy concentradas en un punto y se puede disminuir el numero ya que no se necesitan tantas partículas cuando están muy concentradas.
 * 5º Re muestreo de los pesos de las partículas: Cuando el numero de partículas disminuye de un umbral o el numero de partículas ha cambiado en el paso anterior es necesario re calcular el peso de cada partícula para dar mas peso a las partículas para las cuales es mas probable estar cerca o en la posición real del robot.
 * 6º Recuperación ante perdidas de la posición: Si la dispersión es muy elevada o hay muy pocas partículas efectivas o  el error del laser teórico de la mejor partícula respecto al laser del robot, se suma uno a un contador, cuando este contador supera un umbral de forma seguida, se ejecuta la recuperación, que consiste en generar nuevas partículas con posición global aleatoria y se seleccionan solo las partículas que menos error tienen respecto al laser del robot.
+<img width="938" height="1335" alt="imagen" src="https://github.com/user-attachments/assets/059f0c78-84cc-4881-a17a-2eed51dcd234" />
 
 ## Demostración
 [Demo Practica 6]()  
+[Demo recuperacion Practica 6]()  
 
 ## Problemas de la practica y soluciones
 * 1 Problema: El rendimiento computacional del programa era bastante bajo, el programa no llegaba a ejecutarse a 30hz, para arreglarlo se han implementado las diferentes técnicas:
