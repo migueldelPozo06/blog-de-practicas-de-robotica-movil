@@ -19,8 +19,8 @@ Como solución se ha propuesto seguir los siguientes pasos:
 <img width="938" height="1335" alt="imagen" src="https://github.com/user-attachments/assets/059f0c78-84cc-4881-a17a-2eed51dcd234" />
 
 ## Demostración
-[Demo Practica 6]()  
-[Demo recuperacion Practica 6]()  
+[Demo Practica 6](https://youtu.be/Zf1yI8DMzT8)  
+[Demo recuperacion Practica 6](https://youtu.be/5vxHXigcfJ8)  
 
 ## Problemas de la practica y soluciones
 * 1 Problema: El rendimiento computacional del programa era bastante bajo, el programa no llegaba a ejecutarse a 30hz, para arreglarlo se han implementado las diferentes técnicas:
